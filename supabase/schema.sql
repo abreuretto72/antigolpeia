@@ -45,7 +45,7 @@ create trigger on_public_user_created
 create table public.analyses (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references public.users not null,
-  input_type text not null check (input_type in ('text', 'image')),
+  input_type text not null check (input_type in ('text', 'image', 'sms', 'whatsapp', 'email')),
   content text not null,
   risk integer not null check (risk >= 0 and risk <= 100),
   classification text,
